@@ -19,7 +19,7 @@
     "dist": "npm run dist:linux"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "electron": "45.3.3",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
