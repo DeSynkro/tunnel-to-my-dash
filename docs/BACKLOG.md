@@ -9,6 +9,8 @@ keep the Done section for the record.
   WebView proxy authentication and packet-level DNS capture.
 - [ ] Design and test optional device-bound vault storage for 1.2; keep
   password and keyfile modes portable.
+- [ ] Track standardized post-quantum / hybrid WireGuard key exchange and
+  evaluate it once interoperable with ordinary peers.
 - [ ] Review any remaining Dependabot PRs after the pinned-action and
   toolchain updates landed.
 

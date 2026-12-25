@@ -169,6 +169,10 @@ More detail: [docs/DESIGN.md](docs/DESIGN.md) and
 - **HTTP dashboards stay plaintext.** WireGuard protects the path to your home
   endpoint; it does not encrypt the final LAN hop. Use HTTPS for sensitive
   dashboards.
+- **Post-quantum:** the vault uses 256-bit symmetric encryption and modern
+  Chromium can negotiate hybrid post-quantum TLS when the HTTPS server supports
+  it, but the standard WireGuard tunnel itself is still classical. No
+  experimental post-quantum WireGuard handshake is enabled.
 - **Vault strength depends on your password.** A keyfile vault is unlocked by
   the app's private key file; use a password and lock-on-background on a
   portable or shared phone.

@@ -247,6 +247,34 @@ start, covering a process kill that skipped normal teardown.
   leakage on Android. A DNS test matrix and WebView proxy-auth verification
   remain device-test work.
 
+## Post-quantum cryptography
+
+- **Vault:** XChaCha20-Poly1305 uses 256-bit symmetric keys. Grover's algorithm
+  would still leave roughly 128-bit security, so there is no short-term need
+  to replace the symmetric encryption. Password strength and Argon2id remain
+  the practical limits, and the optional device-bound storage work is still
+  planned separately.
+- **Browser TLS:** modern Chromium (131+) offers the hybrid
+  `X25519MLKEM768` key exchange by default for TLS 1.3 and QUIC; Electron
+  45.8.2 uses Chromium 156. This protects external HTTPS key exchange against
+  harvest-now-decrypt-later attacks when the server also supports it. Server
+  certificate authentication is still classical. Android depends on the
+  installed WebView version. LAN dashboards over HTTP are not covered by this
+  browser TLS protection.
+- **WireGuard:** standard WireGuard still uses classical Curve25519/Noise and
+  has no upstream standardized, interoperable post-quantum handshake.
+  Experimental options such as Rosenpass or opt-in ML-KEM exchanges require
+  matching peer/software support and are not compatible with ordinary
+  WireGuard configs. This app does not enable custom or experimental
+  post-quantum handshakes.
+- An optional WireGuard preshared key is already accepted in a normal profile
+  config. It adds a symmetric secret to the handshake and can improve
+  resistance to a future quantum attacker, but it is not a replacement for a
+  post-quantum key exchange and loses its benefit if the PSK is later exposed.
+- The practical plan is to keep standard WireGuard compatibility and adopt a
+  post-quantum handshake when it is standardized and interoperable. Browser
+  TLS hybrid key exchange is used automatically where supported.
+
 ## Known limitations
 
 - The Android proxy is loopback-only and unauthenticated in 1.1. Desktop uses a
