@@ -14,6 +14,9 @@ keep the Done section for the record.
 
 ## Done
 
+- 1.1.2 release docs: added `CHANGELOG.md`, published the release notes with
+  download, verification and known-limitation details, and updated the README,
+  Android, security and backlog docs for the release automation.
 - Dependabot refresh for 1.1.2: Electron 45.8.2, x/crypto 0.62.0,
   coder/websocket 1.8.17, TypeScript 7.1.2, @types/node 26.6.12,
   setup-node 7.2.0, setup-go 7.1.0.

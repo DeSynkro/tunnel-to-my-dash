@@ -1,4 +1,7 @@
-# Android client — Tunnel to My Dash 1.1
+# Android client — Tunnel to My Dash 1.1.x
+
+This document describes the Android client for the 1.1.x series. The current
+release is 1.1.2 (`versionName` 1.1.2, `versionCode` 4).
 
 ## Intent
 
@@ -269,7 +272,9 @@ The exact method names and JSON shape are for the plan.
   `TTMD_ANDROID_KEYSTORE_BASE64`, `TTMD_ANDROID_KEYSTORE_PASSWORD`,
   `TTMD_ANDROID_KEY_ALIAS` and `TTMD_ANDROID_KEY_PASSWORD` from GitHub Actions
   secrets. It verifies the certificate and rejects debug-signed or debuggable
-  APKs.
+  APKs. Tag pushes then run the release publishing job, which checks the
+  artifact checksums and attaches the signed APK, `SHA256SUMS-android` and
+  `release-certs.txt` to the GitHub Release with the release notes.
 - Locally, `make android-release` reads
   `local/android-signing/release-keystore.env`; that directory is gitignored.
 - Migration from 1.0: 1.0 was signed with the debug-profile key, so Android

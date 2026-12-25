@@ -1,7 +1,8 @@
 # Security
 
-This document describes the security model for the 1.1 release. It is not an
-independent audit and does not claim to be one.
+This document describes the security model for the 1.1.x release series
+(current version: 1.1.2). It is not an independent audit and does not claim to
+be one.
 
 ## Reporting
 
@@ -220,6 +221,9 @@ start, covering a process kill that skipped normal teardown.
 ## Build and supply chain
 
 - CI actions are pinned to full commit SHAs, not moving major-version tags.
+- Checkout steps set `persist-credentials: false`. Only the tag-only release
+  publishing job receives `contents: write`, and it verifies downloaded
+  artifact checksums before creating or updating a GitHub Release.
 - Desktop dependencies install with `npm ci` from the committed lockfile.
 - The Gradle 8.9 wrapper verifies the official distribution SHA-256, and the
   Android setup script pins the command-line tools ZIP as well.

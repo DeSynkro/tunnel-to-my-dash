@@ -81,7 +81,8 @@ explain the full migration.
 A foreground notification keeps the tunnel alive when you switch apps or turn
 the screen off. Stop it from the notification or the app's menu.
 
-Release notes: [1.1.2](docs/RELEASE_NOTES_1.1.2.md).
+Release notes: [1.1.2](docs/RELEASE_NOTES_1.1.2.md) · Changelog:
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Build from source
 
@@ -110,7 +111,10 @@ that material is absent; the keystore is never committed.
 
 CI builds and uploads the Linux AppImage and Windows portable artifacts. It
 also builds a debug Android APK for every change, and a signed release APK for
-version tags or a manually dispatched release run. The Android signing key is
+version tags or a manually dispatched release run. On `v*` tags, the release
+job also verifies the artifacts and creates or updates the GitHub Release with
+the binaries, per-platform checksum files, Android certificate details and the
+matching `docs/RELEASE_NOTES_<version>.md` notes. The Android signing key is
 kept in GitHub Actions secrets and is never committed.
 
 ## Features
@@ -227,9 +231,10 @@ browser.
 - The vault is app-managed and is not bound to an OS keyring in 1.1. Use a
   password for the strongest portable storage. Optional device-bound storage
   is designed for 1.2 and must preserve export/recovery before it ships.
-- The Android CI job builds a debug APK on normal changes. Version tags and
-  manual release runs build and verify a signed release APK; the release key is
-  stored in GitHub Actions secrets.
+- CI builds a debug APK on normal changes. Version tags build, verify and
+  publish a signed release APK to the GitHub Release; manual release runs
+  build and verify the signed APK without publishing. The release key is stored
+  in GitHub Actions secrets.
 - Android DNS/WebView leakage has not been packet-tested. Desktop disables
   Chromium's resolver; Android relies on the installed WebView's proxy/DNS
   stack, so this build does not claim zero DNS leakage there.
