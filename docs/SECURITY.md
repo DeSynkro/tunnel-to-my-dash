@@ -79,7 +79,7 @@ Out of scope:
   keystore as a repository secret, verifies the certificate and rejects a
   debug-signed or debuggable APK.
 - 1.0 was signed with a debug-profile key. Android cannot update across signing
-  identities, so 1.0 users must export the vault, uninstall, install 1.1.1 and
+  identities, so 1.0 users must export the vault, uninstall, install 1.1.2 and
   import the export. The old key is retired.
 
 ## Saved passwords and the clipboard
@@ -287,8 +287,8 @@ start, covering a process kill that skipped normal teardown.
 - No independent security audit has been performed.
 - Dashboard browser state is cleared on lock/quit, so dashboard logins may be
   required again. Saved app passwords remain in the vault.
-- Android 1.1 uses a new release key; 1.0 users must export, uninstall, install
-  1.1 and import.
+- Android 1.1.x uses a new release key; 1.0 users must export, uninstall,
+  install 1.1.2 and import.
 
 ## Audit checklist
 

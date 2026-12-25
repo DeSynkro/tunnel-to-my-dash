@@ -11,11 +11,15 @@ keep the Done section for the record.
   password and keyfile modes portable.
 - [ ] Track standardized post-quantum / hybrid WireGuard key exchange and
   evaluate it once interoperable with ordinary peers.
-- [ ] Review any remaining Dependabot PRs after the pinned-action and
-  toolchain updates landed.
 
 ## Done
 
+- Dependabot refresh for 1.1.2: Electron 45.8.2, x/crypto 0.62.0,
+  coder/websocket 1.8.17, TypeScript 7.1.2, @types/node 26.6.12,
+  setup-node 7.2.0, setup-go 7.1.0.
+- Automated release publishing: `v*` tag builds verify artifacts and
+  create/update the GitHub Release with notes, binaries, checksums and
+  certificate.
 - Hosted CI: the build workflow is green on `2c3c649` — core checks, desktop
   build, no-dashboard strace audit, AppImage, checksums and artifact. The
   audit caught Chromium downloading its spellcheck dictionary; the
